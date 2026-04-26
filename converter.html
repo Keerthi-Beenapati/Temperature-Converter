@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <style>
+        /* Base styling to match the light blue/grey background */
+        body {
+            background-color: #f0f4f8;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* The Card Container */
+        .card {
+            background-color: white;
+            width: 375px;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Mock Status Bar */
+        .status-bar {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        h2 {
+            margin: 0 0 10px 0;
+            font-size: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        label {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: -10px;
+        }
+
+        /* Input and Select fields matching the image style */
+        input, select {
+            border: none;
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+            font-size: 18px;
+            background: transparent;
+            width: 100%;
+            outline: none;
+        }
+
+        #result {
+            font-size: 18px;
+            color: #333;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* The blue Convert button */
+        button {
+            margin-top: 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Temperature converter</h2>
+        
+        <label for="degrees">Degrees</label>
+        <input type="number" id="degrees" value="72">
+
+        <label for="type">Type</label>
+        <select id="type">
+            <option value="f-to-c">Fahrenheit</option>
+            <option value="c-to-f">Celsius</option>
+        </select>
+
+        <label for="result">Result</label>
+        <div id="result">22.2222 °C</div>
+
+        <button onclick="convertTemperature()">Convert</button>
+    </div>
+
+    <script>
+        function convertTemperature() {
+            const input = document.getElementById('degrees').value;
+            const type = document.getElementById('type').value;
+            const resultDisplay = document.getElementById('result');
+            
+            if (input === "") return;
+
+            let result;
+            if (type === 'f-to-c') {
+                // Formula: (F - 32) * 5/9
+                result = (parseFloat(input) - 32) * 5 / 9;
+                resultDisplay.innerText = `${result.toFixed(4)} °C`;
+            } else {
+                // Formula: (C * 9/5) + 32
+                result = (parseFloat(input) * 9 / 5) + 32;
+                resultDisplay.innerText = `${result.toFixed(4)} °F`;
+            }
+        }
+    </script>
+</body>
+</html>
